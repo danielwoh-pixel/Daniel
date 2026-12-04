@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contact VS.talent — Design talent intelligence and advisory for footwear and apparel brands. Request the October 2026 report.">
+  <meta name="description" content="Contact VS.talent — Design talent intelligence and advisory for footwear and apparel brands. Request the November 2026 report.">
   <title>Contact | VS.talent</title>
   <link rel="canonical" href="https://www.vstalent.com/contact.html">
   <link rel="stylesheet" href="styles.css">
@@ -99,7 +99,8 @@
           <div class="form-field" id="edition-field" hidden>
             <label for="edition">Report edition</label>
             <select id="edition" name="edition">
-              <option value="October 2026" selected>October 2026</option>
+              <option value="November 2026" selected>November 2026</option>
+              <option value="October 2026">October 2026</option>
               <option value="September 2026">September 2026</option>
               <option value="August 2026">August 2026</option>
               <option value="July 2026">July 2026</option>
@@ -207,6 +208,8 @@
         outsourcing: 'Creative Outsourcing'
       };
       const editions = {
+        '2026-11': 'November 2026',
+        'november-2026': 'November 2026',
         '2026-10': 'October 2026',
         'october-2026': 'October 2026',
         '2026-09': 'September 2026',
@@ -220,7 +223,7 @@
       };
       const params = new URLSearchParams(window.location.search);
       const value = map[params.get('interest')] || '';
-      const editionValue = editions[(params.get('edition') || '').toLowerCase()] || 'October 2026';
+      const editionValue = editions[(params.get('edition') || '').toLowerCase()] || 'November 2026';
       const edition = document.getElementById('edition');
       const editionField = document.getElementById('edition-field');
       edition.value = editionValue;
