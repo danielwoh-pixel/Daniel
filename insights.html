@@ -67,7 +67,7 @@
               <li>Compensation analysis covers 120 valid records (29.0%)</li>
             </ul>
             <p class="publication__summary-label" style="margin-top: 40px;">Full report available upon request.</p>
-            <p class="prose" style="margin-top: 16px;">Full monthly reports are available upon request to verified hiring managers, HR leaders and selected industry partners.</p>
+            <p class="prose" style="margin-top: 16px;">This page publishes the cover, summary and summary charts. VS.talent reviews each request before sending the full PDF. Workbooks and candidate profiles stay private.</p>
             <p style="margin-top: 28px;"><a href="contact.html?edition=2026-11&amp;interest=report#request-report" class="text-link">Request Full Report →</a></p>
           </div>
           <div>
@@ -88,6 +88,19 @@
           </dl>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="sourcing-china">
+      <div class="container">
+        <header class="block__header block__header--wide">
+          <p class="eyebrow">Market Watch · November 2026</p>
+          <h2 class="heading">Sourcing Apparel Designers for China</h2>
+          <p class="body-text" style="margin-top: 20px;">Of the 174 candidates who selected China, 106 work in apparel design.</p>
+        </header>
+        <p class="prose">Of 106 apparel designers who selected China, 30 are already in China and 74 are in other core markets. Two fall outside the core-market count.</p>
+        <p class="prose">By current location, the United States and Italy each have 16 of those overseas apparel designers, followed by Germany (12) and South Korea (11). Fourteen of the 20 candidates added in November work in apparel design. All 9 new candidates based in other core markets who selected China are apparel designers.</p>
+        <p class="prose">These figures describe the VS.talent candidate database. A current location outside China is not a decision to relocate. Confirm the city and start date for designers already in China, and relocation interest, timing and support for designers in other core markets.</p>
       </div>
     </section>
 
@@ -150,18 +163,6 @@
       </div>
     </section>
 
-    <section class="block block--soft">
-      <div class="container">
-        <header class="block__header block__header--wide">
-          <p class="eyebrow">Market Watch · November 2026</p>
-          <h2 class="heading">Sourcing apparel designers for China.</h2>
-          <p class="body-text" style="margin-top: 20px;">Where the 106 apparel candidates who selected China are based now.</p>
-        </header>
-        <p class="prose">Of the 174 candidates who selected China as a preferred work destination, 106 work in apparel design. Thirty of those 106 are currently in China. Seventy-four are in other core markets, and two sit outside the core-market statistical scope. Counted by current location, the United States and Italy each account for 16, Germany for 12 and Korea for 11. Fourteen of the 20 candidates added in November work in apparel design.</p>
-        <p class="prose">These are candidate-database observations. They do not describe the apparel design market in China as a whole, and a current location outside China is not the same thing as a decision to relocate. For a China apparel search, the practical split is designers already in China and apparel designers in the United States, Italy, Germany and Korea who selected China. Each source needs its own timing on role scope, compensation, visa and start date.</p>
-      </div>
-    </section>
-
     <section class="block">
       <div class="container">
         <header class="block__header block__header--wide">
@@ -215,7 +216,7 @@
           <p class="eyebrow">Talent Spotlight · November 2026</p>
           <h2 class="heading">An anonymised view of selected profiles.</h2>
         </header>
-        <p class="prose">The November report selects eight anonymous profiles. Exact brands, nationality, location and compensation are withheld. Full profiles are shared only with verified hiring clients.</p>
+        <p class="prose">Candidate profiles stay in a private environment and are not published here. VS.talent shares a profile only after reviewing the request and receiving the candidate’s consent.</p>
         <p style="margin-top: 28px;"><a href="contact.html?edition=2026-11&amp;interest=report#request-report" class="text-link">Request Full Report →</a></p>
       </div>
     </section>
@@ -225,7 +226,7 @@
         <header class="block__header block__header--wide">
           <p class="eyebrow">Intelligence Archive</p>
           <h2 class="heading">Monthly editions</h2>
-          <p class="body-text" style="margin-top: 20px;">Full monthly reports are available upon request to verified hiring managers, HR leaders and selected industry partners.</p>
+          <p class="body-text" style="margin-top: 20px;">The cover, summary and summary charts are public. VS.talent reviews each request before sending the full PDF. Workbooks and candidate profiles stay private.</p>
         </header>
         <div class="archive-grid">
           <article class="archive-card">
@@ -360,30 +361,81 @@
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded chart">
     <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
-    <img class="lightbox__img" src="" alt="">
+    <img class="lightbox__img" alt="">
   </div>
 
   <script>
     document.querySelector('.nav-toggle')?.addEventListener('click', () => {
       document.querySelector('.site-nav')?.classList.toggle('is-open');
     });
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = lightbox.querySelector('.lightbox__img');
-    document.querySelectorAll('[data-lightbox]').forEach(el => {
-      el.addEventListener('click', () => {
-        lightboxImg.src = el.dataset.lightbox;
-        lightboxImg.alt = el.closest('article')?.querySelector('.heading')?.textContent || 'Chart';
+
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = lightbox.querySelector('.lightbox__img');
+      const closeBtn = lightbox.querySelector('.lightbox__close');
+      let lastTrigger = null;
+
+      function focusable() {
+        return [...lightbox.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter(el => !el.disabled && el.getClientRects().length);
+      }
+
+      function openLightbox(trigger) {
+        lastTrigger = trigger;
+        lightboxImg.src = trigger.dataset.lightbox;
+        lightboxImg.alt = trigger.querySelector('img')?.alt || 'Chart';
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        lightboxImg.removeAttribute('src');
+        lightboxImg.alt = '';
+        document.body.style.overflow = '';
+        lastTrigger?.focus();
+      }
+
+      document.querySelectorAll('[data-lightbox]').forEach(el => {
+        el.addEventListener('click', () => openLightbox(el));
       });
-    });
-    lightbox.querySelector('.lightbox__close').addEventListener('click', () => {
-      lightbox.hidden = true; lightboxImg.src = ''; document.body.style.overflow = '';
-    });
-    lightbox.addEventListener('click', e => { if (e.target === lightbox) { lightbox.hidden = true; lightboxImg.src = ''; document.body.style.overflow = ''; }});
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lightbox.hidden) { lightbox.hidden = true; lightboxImg.src = ''; document.body.style.overflow = ''; }});
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', e => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', e => {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeLightbox();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const items = focusable();
+        if (!items.length) {
+          e.preventDefault();
+          closeBtn.focus();
+          return;
+        }
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (!lightbox.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
