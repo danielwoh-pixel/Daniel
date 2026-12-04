@@ -1,0 +1,75 @@
+{
+  "reportingMonth": "November 2026",
+  "edition": "November 2026 — Design Talent Intelligence",
+  "dataCutoff": "2026-11-25",
+  "dataCutoffLabel": "Data as of 25 November 2026",
+  "snapshot": "Month-to-date through 25 November 2026. These figures are not a completed-month close.",
+  "previousSnapshot": {
+    "label": "27 October 2026",
+    "totalCandidates": 394
+  },
+  "metrics": {
+    "totalCandidates": 414,
+    "newCandidates": 20,
+    "growthVersusPreviousSnapshotPercent": 5.1,
+    "apparelAdditions": 14,
+    "top10BrandExperience": {
+      "percent": 59.7,
+      "uniqueCandidates": 247,
+      "adidas": 108
+    },
+    "chinaDestinationSelections": 174,
+    "japanDestinationSelections": 122,
+    "apparelCandidatesForChina": {
+      "candidates": 106,
+      "currentlyInChina": 30,
+      "otherCoreMarkets": 74,
+      "outsideCoreMarketScope": 2,
+      "currentLocation": {
+        "US": 16,
+        "Italy": 16,
+        "Germany": 12,
+        "Korea": 11
+      }
+    },
+    "crossBorderWorkPreferences": {
+      "percent": 50.9,
+      "candidates": 206,
+      "eligible": 405,
+      "coreMarketSelections": 265,
+      "china": 119,
+      "japan": 105
+    },
+    "validSalaryRecords": 120,
+    "salaryCoveragePercent": 29.0,
+    "salaryRecordsDisplayed": 107,
+    "salaryMarketsDisplayed": 7,
+    "usdConversion": "1 USD = 7.20 RMB"
+  },
+  "executiveSummary": "As of 25 November 2026, the VS.talent database covers 414 footwear and apparel design candidates, up 20 from October. Of the 174 candidates who selected China as a preferred work destination, 106 work in apparel design.",
+  "keyInsights": [
+    "Fourteen of the 20 candidates added in November work in apparel design.",
+    "174 candidates selected China. Of them, 106 work in apparel design. Among cross-border work preferences, China accounts for 119 selections and Japan for 105, out of 265 core-market selections.",
+    "The Top 10 brands cover 247 candidates, or 59.7%. adidas accounts for 108.",
+    "206 of 405 eligible candidates (50.9%) have a cross-border work preference.",
+    "The compensation analysis contains 120 valid records, representing 29.0% coverage. The chart displays 107 records across 7 markets, converted at 1 USD = 7.20 RMB."
+  ],
+  "charts": {
+    "leadingBrandEcosystems": "images/analytics/2026-11/top-brands.jpg",
+    "globalNationalityDistribution": "images/analytics/2026-11/nationality-distribution.jpg",
+    "preferredWorkDestinations": "images/analytics/2026-11/preferred-destinations.jpg",
+    "crossBorderWorkPreferences": "images/analytics/2026-11/cross-border-preferences.jpg",
+    "nationalityBrandHeatmap": "images/analytics/2026-11/nationality-brand-heatmap.jpg",
+    "salaryDistribution": "images/analytics/2026-11/salary-distribution.jpg"
+  },
+  "cover": "images/covers/report-cover-november-2026.jpg",
+  "marketWatch": {
+    "title": "Sourcing Apparel Designers for China",
+    "summary": "Of the 174 candidates who selected China, 106 work in apparel design. Thirty are currently in China, 74 are in other core markets, and 2 sit outside the core-market statistical scope. By current location, the United States and Italy each account for 16, Germany for 12 and Korea for 11."
+  },
+  "talentSpotlight": {
+    "selectedProfiles": 8,
+    "publicNote": "This edition selects eight anonymous profiles. Exact brands, nationality, location and compensation are not published."
+  },
+  "sourceNote": "Public pages publish the cover, summary charts and this summary only. The full November 2026 report, the workbook and candidate profiles are not in this repository."
+}
