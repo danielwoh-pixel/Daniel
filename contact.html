@@ -112,17 +112,19 @@
             <textarea id="message" name="message" rows="4"></textarea>
           </div>
           <label class="form-checkbox">
-            <input type="checkbox" id="consent" name="consent" required>
-            <span>I agree to receive VS.talent intelligence materials</span>
+            <input type="checkbox" id="consent" name="consent">
+            <span>Subscribe to VS.talent updates (optional)</span>
           </label>
           <div class="form-submit">
-            <button type="submit" class="btn btn--fill">Submit Request</button>
-            <p class="form-hint">Submit opens your email application, addressed to daniel.woh@vstalent.com. The enquiry reaches VS.talent only when you send that email.</p>
+            <button type="submit" class="btn btn--fill">Open Email Draft</button>
+            <p class="form-hint">Your email app will open with a draft. Send it to complete your enquiry.</p>
+            <button type="button" class="btn btn--outline" id="copy-enquiry">Copy Enquiry</button>
+            <p class="form-status" id="form-status" role="status" hidden></p>
           </div>
         </form>
       </div>
       <div class="container">
-        <p class="confidentiality-note">Full monthly reports are available upon request to verified hiring managers, HR leaders and selected industry partners.</p>
+        <p class="confidentiality-note">The cover, summary and summary charts are public. VS.talent reviews each request before sending the full PDF. Workbooks and candidate profiles stay private.</p>
       </div>
     </section>
 
@@ -173,30 +175,75 @@
       document.querySelector('.site-nav')?.classList.toggle('is-open');
     });
 
-    document.getElementById('report-request-form')?.addEventListener('submit', e => {
-      e.preventDefault();
+    const enquiryForm = document.getElementById('report-request-form');
+    const formStatus = document.getElementById('form-status');
+    const copyButton = document.getElementById('copy-enquiry');
+    const ENQUIRY_TO = 'daniel.woh@vstalent.com';
+
+    function showStatus(message) {
+      if (!formStatus) return;
+      formStatus.hidden = false;
+      formStatus.textContent = message;
+    }
+
+    function buildEnquiry() {
       const name = document.getElementById('name').value.trim();
       const company = document.getElementById('company').value.trim();
       const email = document.getElementById('email').value.trim();
       const interest = document.querySelector('input[name="interest"]:checked')?.value || '';
       const edition = document.getElementById('edition').value;
       const message = document.getElementById('message').value.trim();
-      const consent = document.getElementById('consent').checked;
+      const subscribe = document.getElementById('consent').checked;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-      if (!name || !company || !email || !interest || !consent) return;
+      if (!name || !company || !emailOk || !interest) {
+        showStatus('Please complete your name, company, email and enquiry type.');
+        return null;
+      }
 
       const monthly = interest === 'Request Monthly Report';
-      const subject = encodeURIComponent(monthly
+      const subject = monthly
         ? `VS.talent enquiry — ${interest} — ${edition}`
-        : `VS.talent enquiry — ${interest}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nI'm interested in: ${interest}\n` +
-        (monthly ? `Report edition: ${edition}\n` : '') +
-        (message ? `Message: ${message}\n` : '') +
-        `Consent: I agree to receive VS.talent intelligence materials`
-      );
+        : `VS.talent enquiry — ${interest}`;
+      const body = [
+        `Name: ${name}`,
+        `Company: ${company}`,
+        `Email: ${email}`,
+        `I'm interested in: ${interest}`,
+        monthly ? `Report edition: ${edition}` : '',
+        message ? `Message: ${message}` : '',
+        `Updates: ${subscribe ? 'Subscribe to VS.talent updates' : 'No'}`
+      ].filter(Boolean).join('\n');
 
-      window.location.href = `mailto:daniel.woh@vstalent.com?subject=${subject}&body=${body}`;
+      return { subject, body };
+    }
+
+    enquiryForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      const enquiry = buildEnquiry();
+      if (!enquiry) return;
+      showStatus('Email draft opened. Send it to complete your enquiry.');
+      window.location.href = `mailto:${ENQUIRY_TO}?subject=${encodeURIComponent(enquiry.subject)}&body=${encodeURIComponent(enquiry.body)}`;
+    });
+
+    copyButton?.addEventListener('click', async () => {
+      const enquiry = buildEnquiry();
+      if (!enquiry) return;
+      const text = `To: ${ENQUIRY_TO}\nSubject: ${enquiry.subject}\n\n${enquiry.body}`;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      showStatus('Enquiry copied. Paste it into your email.');
     });
 
     (function preselectInterest() {
