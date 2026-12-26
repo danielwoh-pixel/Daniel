@@ -1,0 +1,76 @@
+{
+  "reportingMonth": "December 2026",
+  "edition": "December 2026 — Design Talent Intelligence",
+  "dataCutoff": "2026-12-25",
+  "dataCutoffLabel": "Data as of 25 December 2026",
+  "snapshot": "Month-to-date through 25 December 2026. These figures are not a completed-month close.",
+  "previousSnapshot": {
+    "label": "25 November 2026",
+    "totalCandidates": 414
+  },
+  "metrics": {
+    "totalCandidates": 429,
+    "newCandidates": 15,
+    "growthVersusPreviousSnapshotPercent": 3.6,
+    "apparelAdditions": 6,
+    "footwearAdditions": 6,
+    "brandCoverageIncludingTies": {
+      "percent": 59.7,
+      "uniqueCandidates": 256,
+      "brandsShown": 11,
+      "adidas": 109
+    },
+    "chinaDestinationSelections": 191,
+    "japanDestinationSelections": 124,
+    "footwearCandidatesForChina": {
+      "candidates": 42,
+      "currentlyInChina": 9,
+      "otherCoreMarkets": 32,
+      "outsideCoreMarketScope": 1,
+      "currentLocation": {
+        "US": 12,
+        "SouthKorea": 8,
+        "Germany": 4
+      }
+    },
+    "crossBorderWorkPreferences": {
+      "percent": 51.7,
+      "candidates": 217,
+      "eligible": 420,
+      "coreMarketSelections": 277,
+      "china": 131,
+      "japan": 105
+    },
+    "validSalaryRecords": 128,
+    "salaryCoveragePercent": 29.8,
+    "salaryRecordsDisplayed": 113,
+    "salaryMarketsDisplayed": 7,
+    "usdConversion": "RMB 7.20 = USD 1"
+  },
+  "executiveSummary": "As of 25 December 2026, the VS.talent database covers 429 footwear and apparel design candidates, up 15 from the November snapshot. Of the 42 footwear designers who selected China as a preferred work destination, nine are based in China and 32 in other core markets. One is based outside the core markets covered by this analysis.",
+  "keyInsights": [
+    "Apparel and footwear each added 6 of the 15 December candidates.",
+    "191 candidates selected China. Of them, 42 work in footwear design. Among cross-border work preferences, China accounts for 131 selections and Japan for 105, out of 277 core-market selections.",
+    "The brands shown cover 256 candidates, or 59.7%. adidas accounts for 109.",
+    "217 of 420 eligible candidates (51.7%) have a cross-border work preference.",
+    "The compensation analysis contains 128 valid records, representing 29.8% coverage. The chart displays 113 records across 7 markets, converted at RMB 7.20 = USD 1."
+  ],
+  "charts": {
+    "leadingBrandEcosystems": "images/analytics/2026-12/top-brands.jpg",
+    "globalNationalityDistribution": "images/analytics/2026-12/nationality-distribution.jpg",
+    "preferredWorkDestinations": "images/analytics/2026-12/preferred-destinations.jpg",
+    "crossBorderWorkPreferences": "images/analytics/2026-12/cross-border-preferences.jpg",
+    "nationalityBrandHeatmap": "images/analytics/2026-12/nationality-brand-heatmap.jpg",
+    "salaryDistribution": "images/analytics/2026-12/salary-distribution.jpg"
+  },
+  "cover": "images/covers/report-cover-december-2026.jpg",
+  "marketWatch": {
+    "title": "Sourcing Footwear Talent for China",
+    "summary": "Of the 191 candidates who selected China, 42 work in footwear design. Nine are currently in China, 32 are in other core markets, and 1 sits outside the core-market statistical scope. By current location, the United States accounts for 12, South Korea for 8 and Germany for 4. Location preference needs to be confirmed again during the search."
+  },
+  "talentSpotlight": {
+    "selectedProfiles": 8,
+    "publicNote": "This edition selects eight anonymous profiles. Exact brands, nationality, location and compensation are not published."
+  },
+  "sourceNote": "Public pages publish the cover, summary charts and this summary only. The full December 2026 report, the workbook and candidate profiles are not in this repository."
+}
